@@ -130,20 +130,54 @@ import numpy as np
 # print(np.sin(a))
 
 # Linear Algebra
-a = np.ones((2,3))
-print(a)
+# a = np.ones((2,3))
+# print(a)
+#
+# b = np.full((3,2),2)
+# print(b)
+#
+# print(np.matmul(a,b))
+#
+#
+# c = np.identity(2)
+# print(c)
+#
+# d = np.array([[1,2],[3,4]])
+# print(d)
+#
+# print(np.linalg.det(c))
+# print(np.linalg.det(d))
 
-b = np.full((3,2),2)
-print(b)
+# Statistic
+stats = np.array([[1,2,3],[4,5,6]])
+print(stats)
 
-print(np.matmul(a,b))
+# Min of the whole matrix
+# stats = [[1, 2, 3],
+#          [4, 5, 6]]
+#           ↘  ↓  ↙
+# min:        1
+print(np.min(stats))
 
+# Min of each column
+# stats = [[1, 2, 3],
+#          [4, 5, 6]]
+#           ↓  ↓  ↓
+# min:     [1, 2, 3]
+print(np.min(stats,axis=0))
 
-c = np.identity(2)
-print(c)
+# Min of each row
+# stats = [[1, 2, 3],  →  1
+#          [4, 5, 6]]  →  4
+#
+# min:     [1, 4]
+print(np.min(stats,axis=1))
 
-d = np.array([[1,2],[3,4]])
-print(d)
+# Same thing with max
+print(np.max(stats, axis=1))
 
-print(np.linalg.det(c))
-print(np.linalg.det(d))
+# Sum each row
+print(np.sum(stats, axis=1))
+
+# Sum each column
+print(np.sum(stats, axis=0))
