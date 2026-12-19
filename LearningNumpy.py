@@ -112,19 +112,38 @@ import numpy as np
 # print(a)
 
 # Mathematics
-a = np.array([1,2,3,4])
+# a = np.array([1,2,3,4])
+# print(a)
+#
+# print(a + 2)
+# print(a - 2)
+# print(a * 2)
+# print(a / 2)
+#
+# b = np.array([1,0,1,0])
+# print(a + b)
+#
+# print(a**2)
+#
+# # Take the sin
+# print(np.cos(a))
+# print(np.sin(a))
+
+# Linear Algebra
+a = np.ones((2,3))
 print(a)
 
-print(a + 2)
-print(a - 2)
-print(a * 2)
-print(a / 2)
+b = np.full((3,2),2)
+print(b)
 
-b = np.array([1,0,1,0])
-print(a + b)
+print(np.matmul(a,b))
 
-print(a**2)
 
-# Take the sin
-print(np.cos(a))
-print(np.sin(a))
+c = np.identity(2)
+print(c)
+
+d = np.array([[1,2],[3,4]])
+print(d)
+
+print(np.linalg.det(c))
+print(np.linalg.det(d))
