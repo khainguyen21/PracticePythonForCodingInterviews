@@ -59,54 +59,72 @@ import numpy as np
 # print(b)
 
 
-# Initializing Different Types of Arrays
+# # Initializing Different Types of Arrays
+#
+# # All 0s matrix (2x3)
+# print(np.zeros((2,3)))
+#
+# # All 1s matrix (3x3)
+# print(np.ones((3,3), dtype='int32'))
+#
+# # Any other number beside 0s and 1s
+# print(np.full((2,2), 68))
+#
+# # Any other number (full_like) (2x7)
+# a = np.array([[1,2,3,4,5,6,7],[8,9,10,11,12,13,14]])
+# print(np.full_like(a, 67))
+#
+# # Random decimal numbers for 4x2 matrix
+# print(np.random.rand(4,2))
+#
+# # Random Integer values between 7 and 11 (exclusive) for 3x3 matrix
+# print(np.random.randint(7,11,size=(3,3)))
+#
+# # The identity matrix
+# print(np.identity(5))
+#
+# # Repeat an array
+# arr = np.array([[1,2,3]])
+# r1 = np.repeat(arr,3, axis=0)
+# print(r1)
+#
+# # Problem 1:
+# c = np.ones((5,5),dtype='int32')
+# print(c)
+#
+# print()
+#
+# d = np.zeros((3,3))
+# d[1,1] = 9
+# print(d)
+#
+# print()
+#
+# c[1:4,1:4] = d
+# print(c)
+#
+# # Be careful when copying arrays !!!
+# a = np.array([1,2,3])
+# b = a.copy()
+# b[0] = 100
+#
+# print(b)
+# print(a)
 
-# All 0s matrix (2x3)
-print(np.zeros((2,3)))
-
-# All 1s matrix (3x3)
-print(np.ones((3,3), dtype='int32'))
-
-# Any other number beside 0s and 1s
-print(np.full((2,2), 68))
-
-# Any other number (full_like) (2x7)
-a = np.array([[1,2,3,4,5,6,7],[8,9,10,11,12,13,14]])
-print(np.full_like(a, 67))
-
-# Random decimal numbers for 4x2 matrix
-print(np.random.rand(4,2))
-
-# Random Integer values between 7 and 11 (exclusive) for 3x3 matrix
-print(np.random.randint(7,11,size=(3,3)))
-
-# The identity matrix
-print(np.identity(5))
-
-# Repeat an array
-arr = np.array([[1,2,3]])
-r1 = np.repeat(arr,3, axis=0)
-print(r1)
-
-# Problem 1:
-c = np.ones((5,5),dtype='int32')
-print(c)
-
-print()
-
-d = np.zeros((3,3))
-d[1,1] = 9
-print(d)
-
-print()
-
-c[1:4,1:4] = d
-print(c)
-
-# Be careful when copying arrays !!!
-a = np.array([1,2,3])
-b = a.copy()
-b[0] = 100
-
-print(b)
+# Mathematics
+a = np.array([1,2,3,4])
 print(a)
+
+print(a + 2)
+print(a - 2)
+print(a * 2)
+print(a / 2)
+
+b = np.array([1,0,1,0])
+print(a + b)
+
+print(a**2)
+
+# Take the sin
+print(np.cos(a))
+print(np.sin(a))
