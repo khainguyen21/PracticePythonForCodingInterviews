@@ -138,7 +138,6 @@ import numpy as np
 #
 # print(np.matmul(a,b))
 #
-#
 # c = np.identity(2)
 # print(c)
 #
@@ -149,35 +148,60 @@ import numpy as np
 # print(np.linalg.det(d))
 
 # Statistic
-stats = np.array([[1,2,3],[4,5,6]])
-print(stats)
-
-# Min of the whole matrix
-# stats = [[1, 2, 3],
-#          [4, 5, 6]]
-#           ↘  ↓  ↙
-# min:        1
-print(np.min(stats))
-
-# Min of each column
-# stats = [[1, 2, 3],
-#          [4, 5, 6]]
-#           ↓  ↓  ↓
-# min:     [1, 2, 3]
-print(np.min(stats,axis=0))
-
-# Min of each row
-# stats = [[1, 2, 3],  →  1
-#          [4, 5, 6]]  →  4
+# stats = np.array([[1,2,3],[4,5,6]])
+# print(stats)
 #
-# min:     [1, 4]
-print(np.min(stats,axis=1))
+# # Min of the whole matrix
+# # stats = [[1, 2, 3],
+# #          [4, 5, 6]]
+# #           ↘  ↓  ↙
+# # min:        1
+# print(np.min(stats))
+#
+# # Min of each column
+# # stats = [[1, 2, 3],
+# #          [4, 5, 6]]
+# #           ↓  ↓  ↓
+# # min:     [1, 2, 3]
+# print(np.min(stats,axis=0))
+#
+# # Min of each row
+# # stats = [[1, 2, 3],  →  1
+# #          [4, 5, 6]]  →  4
+# #
+# # min:     [1, 4]
+# print(np.min(stats,axis=1))
+#
+# # Same thing with max
+# print(np.max(stats, axis=1))
+#
+# # Sum each row
+# print(np.sum(stats, axis=1))
+#
+# # Sum each column
+# print(np.sum(stats, axis=0))
 
-# Same thing with max
-print(np.max(stats, axis=1))
+# Reorganizing Arrays
+before = np.array([[1,2,3,4], [5,6,7,8]])
+print(before)
+print(before.shape)
 
-# Sum each row
-print(np.sum(stats, axis=1))
+after = before.reshape((4,2))
+print(after)
 
-# Sum each column
-print(np.sum(stats, axis=0))
+# Vertically stacking vectors
+v1 = np.array([1,2,3,4])
+v2 = np.array([5,6,7,8])
+
+print(np.vstack([v1,v2,v2,v1]))
+
+# Horizontal stacking vectors
+h1 = np.ones((2,4), dtype='int32')
+h2 = np.zeros((2,2), dtype='int32')
+
+print(h1)
+print(h2)
+
+print(np.hstack([h1,h2]))
+print(np.hstack([h2,h1]))
+print(np.hstack([h1,h2,h1,h2]))
