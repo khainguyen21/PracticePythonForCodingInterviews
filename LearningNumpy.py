@@ -21,40 +21,92 @@ import numpy as np
 # print(a.itemsize)
 
 
-# Accessing/Changing specific elements, rows, columns, etc
+# # Accessing/Changing specific elements, rows, columns, etc
+# a = np.array([[1,2,3,4,5,6,7],[8,9,10,11,12,13,14]])
+# print(a)
+#
+# # Get a specific element [r, c]
+# print(a[1, 5]) # row 2, column 6
+#
+# # Get a specific row
+# print(a[0, :])
+#
+# # Get a specific column
+# print(a[:, 2])
+#
+# # Getting a little more fancy [startIndex:endIndex:stepSize]\
+# print(a[0, 1:6:2])
+#
+# a[1,5] = 20
+# print(a)
+#
+# a[:,2] = 5
+# print(a)
+#
+# a[:,2] = [90,100]
+# print(a)
+#
+# # 3-D example
+# b = np.array([[[1,2], [3,4]], [[5,6], [7,8]]])
+# print(b)
+#
+# # Get a specific element (work outside in)
+# print(b[1,0,1])
+# print(b[:,0,1])
+#
+# # replace
+# b[:,1,:] = [[9,9],[9,9]]
+# print(b)
+
+
+# Initializing Different Types of Arrays
+
+# All 0s matrix (2x3)
+print(np.zeros((2,3)))
+
+# All 1s matrix (3x3)
+print(np.ones((3,3), dtype='int32'))
+
+# Any other number beside 0s and 1s
+print(np.full((2,2), 68))
+
+# Any other number (full_like) (2x7)
 a = np.array([[1,2,3,4,5,6,7],[8,9,10,11,12,13,14]])
-print(a)
+print(np.full_like(a, 67))
 
-# Get a specific element [r, c]
-print(a[1, 5]) # row 2, column 6
+# Random decimal numbers for 4x2 matrix
+print(np.random.rand(4,2))
 
-# Get a specific row
-print(a[0, :])
+# Random Integer values between 7 and 11 (exclusive) for 3x3 matrix
+print(np.random.randint(7,11,size=(3,3)))
 
-# Get a specific column
-print(a[:, 2])
+# The identity matrix
+print(np.identity(5))
 
-# Getting a little more fancy [startIndex:endIndex:stepSize]\
-print(a[0, 1:6:2])
+# Repeat an array
+arr = np.array([[1,2,3]])
+r1 = np.repeat(arr,3, axis=0)
+print(r1)
 
-a[1,5] = 20
-print(a)
+# Problem 1:
+c = np.ones((5,5),dtype='int32')
+print(c)
 
-a[:,2] = 5
-print(a)
+print()
 
-a[:,2] = [90,100]
-print(a)
+d = np.zeros((3,3))
+d[1,1] = 9
+print(d)
 
-# 3-D example
-b = np.array([[[1,2], [3,4]], [[5,6], [7,8]]])
+print()
+
+c[1:4,1:4] = d
+print(c)
+
+# Be careful when copying arrays !!!
+a = np.array([1,2,3])
+b = a.copy()
+b[0] = 100
+
 print(b)
-
-# Get a specific element (work outside in)
-print(b[1,0,1])
-print(b[:,0,1])
-
-# replace
-b[:,1,:] = [[9,9],[9,9]]
-
-print(b)
+print(a)
