@@ -8,7 +8,8 @@
 # # Display total positive and negative number in a list
 # print("Total positive number in a list is ", len(positive_array))
 # print("Total negative number in a list is ", len(data1) - len(positive_array))
-from typing import Optional
+import math
+from typing import Optional, List
 
 # # Ex2: Given a list, extract all elements whose frequency is greater than k.
 # data2 = [4, 6, 4, 3, 3, 4, 3, 4, 3, 8]
@@ -386,7 +387,7 @@ print(", ".join(strings)) # Output: ab, cd, ef
 
 
 # Queues (double ended queue) aka deque
-from collections import deque
+from collections import deque, defaultdict
 
 queue = deque()
 queue.append(1)
@@ -861,3 +862,325 @@ def search(nums, target) :
     return -1
 
 print(search([-1,0,2,4,6,8], 4),)
+
+print()
+
+balance = True and False
+
+print(balance)
+
+print()
+
+def subarraySum(nums: List[int], k: int) -> int:
+    res = 0
+
+    for i in range(len(nums)):
+        currentSum = 0
+        for j in range(i, len(nums)):
+            currentSum += nums[j]
+
+            if currentSum == k:
+                res += 1
+
+
+    return res
+
+print(subarraySum([2,-1,1,2], 2))
+
+
+def topKFrequent(nums: List[int], k: int):
+    bucket = [[] for _ in range(len(nums))]
+
+    hashmap = defaultdict(int)
+
+    for num in nums:
+        hashmap[num] = hashmap.get(num, 0) + 1
+
+    for key in hashmap:
+        bucket[hashmap[key]].append(key)
+
+    output = []
+
+    for item in reversed(bucket):
+        if len(item) > 0:
+            i = len(item) - 1
+            while k > 0 and i >= 0:
+                output.append(item[i])
+                k -= 1
+                i -= 1
+
+    return output
+
+print(topKFrequent([1,2], 2))
+
+for i in range(8, -1, -1):
+    print(i)
+
+def encode(strs: List[str]) -> str:
+    result = []
+    for i in range(len(strs)):
+        result.append(str(len(strs[i])) + '#' + strs[i])
+
+    return ''.join(result)
+
+def decode(s: str) -> List[str]:
+    result = []
+    i, j = 0, 0
+    while i < len(s):
+        while s[j] != '#' and j < len(s):
+            j += 1
+        else:
+            num = s[i:j]
+            print(num)
+            result.append(s[j + 1: j + 1 + int(s[i:j])])
+
+            i = j + 1 + int(s[i:j])
+            j = i
+
+
+    return result
+
+print(decode(encode(["neet","code","love","you"])))
+
+# for i in range(5, 0, -1):
+#     print(i)
+
+
+board = [
+    [".", ".", "4", ".", ".", ".", "6", "3", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", "."],
+    ["5", ".", ".", ".", ".", ".", ".", "9", "."],
+    [".", ".", ".", "5", "6", ".", ".", ".", "."],
+    ["4", ".", "3", ".", ".", ".", ".", ".", "1"],
+    [".", ".", ".", "7", ".", ".", ".", ".", "."],
+    [".", ".", ".", "5", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", "."]
+]
+
+
+def isValidSudoku(board: List[List[str]]) -> bool:
+    # Validate each row
+    for row in range(len(board)):
+        checkDup = set()
+
+        for col in range(len(board)):
+            eachColumn = board[row][col]
+
+            if eachColumn != '.':
+                if eachColumn not in checkDup:
+                    checkDup.add(eachColumn)
+                else:
+                    return False
+
+    # Validate each column
+    for col in range(len(board)):
+        checkDup = set()
+
+        for row in range(len(board)):
+            eachRow = board[row][col]
+
+            if eachRow != '.':
+                if eachRow not in checkDup:
+                    checkDup.add(eachRow)
+                else:
+                    return False
+
+    # Validate 3 x 3:
+    for row in range(0, len(board), 3):
+
+        for col in range(0, len(board), 3):
+            checkDup = set()
+
+            for i in range(row, row + 3):
+                for j in range(col, col + 3):
+                    if board[i][j] != '.' and board[i][j] not in checkDup:
+                        checkDup.add(board[i][j])
+                    else:
+                        return False
+
+    return True
+
+
+print(isValidSudoku(board))
+print()
+# Key: Value
+# hashtable = defaultdict(int)
+
+hashtest = {}
+array = [1, 2, 3, 4, 2, 3, 1, 2]
+
+for num in array:
+    # hashtable[num] = 1 + hashtable.get(num, 0)
+    if num not in hashtest:
+        hashtest[num] = 1
+    else:
+        hashtest[num] += 1
+
+print(hashtest)
+
+boolean = False
+if not boolean:
+    print('Haha'.lower())
+
+print(ord('A') <= ord('B') <= ord('Z'))
+
+
+def lengthOfLongestSubstring(s: str) -> int:
+    res = set()
+    longest = 0
+    l = 0
+
+    for r in range(len(s)):
+        while s[r] in res:
+            res.remove(s[l])
+            l += 1
+
+        res.add(s[r])
+        longest = max(longest, len(res))
+
+    return longest
+
+
+print(lengthOfLongestSubstring("abcabcbb"))
+
+
+def characterReplacement(s: str, k: int):
+    countChar = defaultdict(int)
+
+    l, r = 0, 0
+    longest = 0
+    while r < len(s):
+        countChar[s[r]] += 1
+        r += 1
+
+    return max(list(countChar.values()))
+
+print(characterReplacement("AAABABB", 1))
+
+
+def evalRPN(tokens: List[str]) -> int:
+    stackNum = []
+
+    for o in tokens:
+
+        if o != '+' or o != '-' or o != '*' or o != '/':
+            stackNum.append(o)
+
+        else:
+            firstNum = int(stackNum.pop())
+            secondNum = int(stackNum.pop())
+
+            if o == '+':
+                stackNum.append(firstNum + secondNum)
+            if o == '-':
+                stackNum.append(firstNum - secondNum)
+            if o == '*':
+                stackNum.append(firstNum * secondNum)
+            if o == '/':
+                stackNum.append(firstNum / secondNum)
+
+    return stackNum[0]
+
+print(evalRPN(["1","2","+","3","*","4","-"]))
+
+
+def dailyTemperatures(temperatures: List[int]) -> List[int]:
+    l, r = 0, 0
+    result = []
+
+    while r < len(temperatures):
+        if temperatures[l] < temperatures[r]:
+            result.append(r - l)
+            l += 1
+            r = l
+
+        elif temperatures[l] > temperatures[r] and r == len(temperatures) - 1:
+            result.append(0)
+            l += 1
+            r = l
+
+        else:
+            r += 1
+
+    result.append(0)
+
+    return result
+
+print(dailyTemperatures([34,80,80,80,34,80,80,80,34,34]))
+
+
+def findClosestElements(arr: List[int], k: int, x: int) -> List[int]:
+    if k == len(arr):
+        return arr
+
+    l, r = 0, len(arr) - 1
+
+    while l < r and (r - l) >= k:
+        if abs(x - arr[l]) > abs(x - arr[r]):
+            l += 1
+        else:
+            r -= 1
+
+    return arr[l: r + 1]
+
+print(findClosestElements([1,2,3,4,5], 4, 10))
+
+
+def threeSum(nums: List[int]) -> List[List[int]]:
+    res = []
+    nums.sort()
+
+    for i in range(len(nums)):
+        l, r = i + 1, len(nums) - 1
+
+        while nums[i] != nums[i - 1] and l < r:
+            if nums[l] + nums[r] + nums[i] < 0:
+                l += 1
+            elif nums[l] + nums[r] + nums[i] > 0:
+                r -= 1
+            else:
+                res.append([nums[l], nums[r], nums[i]])
+                l += 1
+                r -= 1
+
+    return res
+
+
+temp = [7.5, -3.2, 12.0, 1.8, -1.5, 4.3, -0.9, 2.1, -1.8, 0.5]
+
+closestToZero = float('inf')
+res = 0
+for i in range(len(temp)):
+    if abs(temp[i]) < closestToZero:
+        closestToZero = abs(temp[i])
+        res = temp[i]
+    elif abs(temp[i]) == closestToZero and temp[i] > res:
+        res = temp[i]
+
+
+def minEatingSpeed(piles: List[int], h: int) -> int:
+    l, r = 0, max(piles)
+    minRate = float('inf')
+
+    while l <= r:
+        m = (r + l) // 2
+        currRate = 0
+
+        for p in piles:
+            currRate += math.ceil(p / m)
+
+        if currRate <= h:
+            r = m - 1
+            minRate = min(minRate, m)
+        else:
+            l = m + 1
+
+    return minRate
+
+print(minEatingSpeed([25,10,23,4], 4))
+
+
+for r in range(4):
+    r = r + 1
+    print(r)
