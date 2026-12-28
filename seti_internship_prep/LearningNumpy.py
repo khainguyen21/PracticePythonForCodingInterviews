@@ -182,26 +182,98 @@ import numpy as np
 # print(np.sum(stats, axis=0))
 
 # Reorganizing Arrays
-before = np.array([[1,2,3,4], [5,6,7,8]])
-print(before)
-print(before.shape)
+# before = np.array([[1,2,3,4], [5,6,7,8]])
+# print(before)
+# print(before.shape)
+#
+# after = before.reshape((4,2))
+# print(after)
+#
+# # Vertically stacking vectors
+# v1 = np.array([1,2,3,4])
+# v2 = np.array([5,6,7,8])
+#
+# print(np.vstack([v1,v2,v2,v1]))
+#
+# # Horizontal stacking vectors
+# h1 = np.ones((2,4), dtype='int32')
+# h2 = np.zeros((2,2), dtype='int32')
+#
+# print(h1)
+# print(h2)
+#
+# print(np.hstack([h1,h2]))
+# print(np.hstack([h2,h1]))
+# print(np.hstack([h1,h2,h1,h2]))
 
-after = before.reshape((4,2))
-print(after)
+# Miscellaneous
+# Load Data from File
+fileData = np.genfromtxt('data.txt', delimiter=',', dtype='int32')
+# print(fileData)
+#
+# Boolean Masking and Advanced Indexing
+print(fileData > 50)
 
-# Vertically stacking vectors
-v1 = np.array([1,2,3,4])
-v2 = np.array([5,6,7,8])
+print(fileData[fileData > 50])
 
-print(np.vstack([v1,v2,v2,v1]))
+# You can INDEX with a list in NumPy
+a = np.array([1,2,3,4,5,6,7,8,9])
+# Get the number [2, 6, 9] in a
+print(a[[1,5,8]])
 
-# Horizontal stacking vectors
-h1 = np.ones((2,4), dtype='int32')
-h2 = np.zeros((2,2), dtype='int32')
+# If any values in any of these columns in fileData are greater than 50
+print(np.any(fileData > 50, axis=0))
 
-print(h1)
-print(h2)
+# If any values in any of these rows (3 rows) in fileData are greater than 888
+print(np.any(fileData > 888, axis=1))
 
-print(np.hstack([h1,h2]))
-print(np.hstack([h2,h1]))
-print(np.hstack([h1,h2,h1,h2]))
+# Knowledge from line 215, we can do smthing like this
+print((fileData > 50) & (fileData < 100))
+
+# Try np.any (OR) and np.all (AND) without axis -> Give one answer only
+# np.any() at least one True => True otherwise False
+# np.all() need all True => True otherwise False
+print(np.any((fileData > 50) & (fileData < 100)))
+print(np.all((fileData > 50) & (fileData < 100)))
+
+
+# Quiz 2: Set up the matrix
+matrix = []
+num = 1
+for r in range(0, 6):
+    row = []
+    for c in range(0,5):
+        row.append(num)
+        num += 1
+    matrix.append(row)
+
+print(matrix)
+
+m = np.arange(1, 31).reshape(6,5)
+
+# [[ 1  2  3  4  5]
+#  [ 6  7  8  9 10]
+#  [11 12 13 14 15]
+#  [16 17 18 19 20]
+#  [21 22 23 24 25]
+#  [26 27 28 29 30]]
+print(m)
+
+# [[11 12]
+#  [16 17]]
+print(m[2:4, 0:2])
+
+# [ 2  8 14 20]
+print(m[[0,1,2,3], [1,2,3,4]])
+
+# My trial: [ 4 5 24 25 29 30]
+print(m[[0,0,4,4,5,5], [3,4,3,4,3,4]])
+
+# Shorter way:
+# [[ 4  5]
+#  [24 25]
+#  [29 30]]
+# - Rows: 0, 4 and 5 aren't all next to each other, so use a list.
+# - Columns: 3 and 4 are next to each other, so use a slice.
+print(m[[0, 4, 5], 3:5])
+print(m[[0, 4, 5], 3:])
